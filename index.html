@@ -87,23 +87,7 @@ footer{text-align:center;color:#8090ad;font-size:12px;margin-top:28px}.adminbox{
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="config.js"></script>
 <script>
-const departments = [
-["School of Agricultural Management and Extension Technology","Agricultural Economics","Agricultural Extension","Agribusiness"],
-["School of Agronomy and Forestry Technology","Crop Production","Horticulture and Landscape Management","Soil Science and Land Management","Forestry and Wildlife Conservation"],
-["School of Food Science and Agricultural Technology","Animal Production","Fisheries and Aquaculture","Food Science and Technology","Human Nutrition and Dietetics"],
-["School of Electrical Engineering and Technology","Computer Engineering","Electrical/Electronic Engineering","Telecommunication Engineering","Mechatronics Engineering"],
-["School of Infrastructure, Process Engineering and Technology","Agricultural and Bioresources Engineering","Chemical Engineering","Civil Engineering","Materials and Metallurgical Engineering","Mechanical Engineering","Food Engineering","Petroleum and Gas Engineering"],
-["School of Architectural Technology","Architecture","Interior Design Architecture","Landscape Architecture","Furniture Design"],
-["School of Environmental Technology","Building Technology","Estate Management and Valuation","Quantity Surveying","Surveying and Geoinformatics","Urban and Regional Planning"],
-["School of Innovative Technology","Entrepreneurship","Logistics and Transport Technology","Logistics and Supply Chain Management","Procurement Management Technology","Project Management Technology"],
-["School of Information and Communication Technology","Computer Science","Cyber Security Science","Data Science","Information Technology","Information Science and Media Studies","Software Engineering"],
-["School of Life Sciences","Animal Biology","Biochemistry","Biotechnology","Forensic Science","Microbiology","Plant Biology","Public Health"],
-["School of Physical Sciences","Chemistry","Geography","Geology","Geophysics","Industrial Mathematics","Mathematics","Meteorology","Physics","Statistics"],
-["School of Science and Technology Education","Educational Technology","Industrial and Technology Education","Library and Information Science","Science Education"],
-["School of Pharmaceutical Sciences","Doctor of Pharmacy"],
-["School of Basic Medical Sciences","Medicine and Surgery","Human Anatomy","Human Physiology"],
-["School of Allied Health Sciences","Nursing Science","Medical Laboratory Science"]
-];
+const departments=["Agribusiness", "Agricultural & Bioresources Engineering", "Agricultural Economics and Farm Management", "Agricultural Extension and Rural Development", "Agricultural Science Education", "Animal Biology", "Animal Production", "Architecture", "Artificial Intelligence", "Biochemistry", "Biology Education", "Biotechnology", "Building Technology", "Chemical Engineering", "Chemistry", "Chemistry Education", "Civil Engineering", "Computer Engineering", "Computer Science", "Computer Science Education", "Crop Production", "Cyber Security Science", "Data Science", "Doctor of Pharmacy", "Educational Technology", "Electrical and Electronics Engineering", "Entrepreneurship and Business Studies", "Estate Management & Valuation", "Financial Technology", "Food Engineering", "Food Science Technology", "Forensic Science", "Forestry and Wildlife Technology", "Furniture Design Architecture", "Geography", "Geography Education", "Geology", "Geophysics", "Horticulture", "Human Anatomy", "Human Nutrition and Dietetics", "Human Physiology", "Industrial Mathematics", "Industrial and Technology Education", "Information Science & Media Studies", "Information Technology", "Intelligence and Security Studies", "Interior Architecture and Design", "Landscape Architecture", "Library and Information Science", "Logistics and Supply Chain Management", "Logistics and Transport Technology", "Material and Metallurgical Engineering", "Mathematics", "Mathematics Education", "Mechanical Engineering", "Mechatronics Engineering", "Medical Laboratory Science", "Medicine and Surgery", "Meteorology", "Microbiology", "Mining Engineering", "Nuclear Engineering", "Nuclear Science", "Nursing Science", "Petroleum and Gas Engineering", "Physics", "Physics Education", "Plant Biology", "Procurement Management Technology", "Project Management Technology", "Public Health", "Quantity Surveying", "Science Education", "Software Engineering", "Soil Science and Land Management", "Statistics", "Surveying and Geoinformatics", "Telecommunication Engineering", "Urban and Regional Planning", "Water Resources Aquaculture and Fisheries Technology", "Water, Sanitation and Hygiene"];
 
 // Only a small set of seed courses is included initially. Expand from verified departmental curriculum documents.
 const courses = [
@@ -196,6 +180,27 @@ async function loadBank(){
  renderCourses();
 }
 renderDepartments();if(db)loadBank();else renderCourses();
+</script>
+<style>#water{position:fixed;left:0;right:0;bottom:0;height:0;background:rgba(80,170,255,.13);pointer-events:none;z-index:50;transition:height 1s linear;display:none}
+#water:before{content:"";position:absolute;left:0;right:0;top:-12px;height:12px;background:radial-gradient(circle at 20px 20px,rgba(80,170,255,.13) 22px,transparent 23px) 0 0/48px 12px;animation:wave 3s linear infinite}
+@keyframes wave{to{background-position:48px 0}}#glass{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:60}
+@media(prefers-reduced-motion:reduce){#water:before{animation:none}}</style>
+<div id="water"></div>
+<script>
+const water=document.getElementById("water"),tick=updateTimer,result0=showResult,home0=backHome;
+updateTimer=function(){water.style.display="block";water.style.height=Math.min(100,(Date.now()-startAt)/(currentQuestions.length*600))+"%";tick()};
+function drain(){water.style.display="none";water.style.height="0"}
+showResult=function(){drain();result0();shatter()};
+backHome=function(){drain();home0()};
+function shatter(){if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+ const c=document.createElement("canvas"),x=c.getContext("2d");c.id="glass";const W=c.width=innerWidth,H=c.height=innerHeight;document.body.append(c);
+ const cx=W/2,cy=H/2,R=Math.hypot(W,H)/2,n=14,rings=[0,.12,.3,.6,1.05],A=[...Array(n)].map((_,i)=>(i+Math.random()*.6)*2*Math.PI/n),S=[];
+ const P=(i,r)=>[cx+Math.cos(A[i%n])*R*r,cy+Math.sin(A[i%n])*R*r];
+ for(let i=0;i<n;i++)for(let r=0;r<4;r++){const p=[P(i,rings[r]),P(i,rings[r+1]),P(i+1,rings[r+1]),P(i+1,rings[r])];S.push({p,x:(p[0][0]+p[2][0])/2,y:(p[0][1]+p[2][1])/2,s:Math.random()-.5,v:Math.random()})}
+ const t0=performance.now();
+ (function draw(now){const t=Math.max(0,(now-t0)/1000),f=Math.max(0,t-.45);x.clearRect(0,0,W,H);
+  for(const s of S){x.save();x.globalAlpha=Math.max(0,1-f/1.2);x.translate(s.x+(s.x-cx)*f*.5,s.y+f*f*H*(.5+s.v));x.rotate(s.s*f*4);x.beginPath();s.p.forEach((p,i)=>x[i?"lineTo":"moveTo"](p[0]-s.x,p[1]-s.y));x.closePath();x.fillStyle="rgba(190,225,255,"+(.06+s.v*.12)+")";x.strokeStyle="rgba(230,245,255,.8)";x.fill();x.stroke();x.restore()}
+  t<1.7?requestAnimationFrame(draw):c.remove()})(t0)}
 </script>
 </body>
 </html>
