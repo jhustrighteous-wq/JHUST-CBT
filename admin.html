@@ -1,0 +1,48 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>JHUST CBT Admin</title>
+<style>body{margin:0 auto;max-width:720px;padding:18px;background:#0b1224;color:#f4f7ff;font:15px/1.5 system-ui,sans-serif}
+input,select,textarea,button{font:inherit;box-sizing:border-box;width:100%;margin:5px 0;padding:11px;border-radius:10px;border:1px solid #293958;background:#121e38;color:inherit}
+button{background:#6da8ff;color:#071329;font-weight:700;cursor:pointer}article{border:1px solid #293958;border-radius:12px;padding:12px;margin:10px 0}article button{width:auto;margin-right:6px}[hidden]{display:none}</style></head><body>
+<h1>JHUST CBT Admin</h1><p id="msg" role="status"></p>
+<form id="login"><input id="email" type="email" placeholder="Email" required><input id="pass" type="password" placeholder="Password" required><button>Sign in</button></form>
+<main id="app" hidden>
+<button id="out">Sign out</button>
+<h2>Question</h2><form id="qf"><select id="code" required></select><textarea id="body" placeholder="Question" required></textarea>
+<input id="o0" placeholder="Option A" required><input id="o1" placeholder="Option B" required><input id="o2" placeholder="Option C" required><input id="o3" placeholder="Option D" required>
+<select id="ans"><option value="0">Correct: A</option><option value="1">Correct: B</option><option value="2">Correct: C</option><option value="3">Correct: D</option></select>
+<textarea id="expl" placeholder="Explanation"></textarea><select id="source"><option value="original">Original practice</option><option value="verified_past">Verified past question</option></select>
+<label><input type="checkbox" id="pub" style="width:auto"> Published</label><button>Save question</button><button type="reset">Clear</button></form>
+<h2>Add or edit a course</h2><form id="cf"><input id="ccode" placeholder="Code, e.g. MTH 209" required><input id="ctitle" placeholder="Title" required><select id="clevel"><option>100</option><option>200</option></select><select id="csem"><option>First</option><option>Second</option></select><input id="cdepts" placeholder="Departments, comma separated (or All departments)" required><button>Save course</button></form>
+<h2>Bulk upload (CSV or JSON)</h2><p>CSV headings: code,question,a,b,c,d,answer,explanation. Uploads are saved unpublished.</p><input type="file" id="file" accept=".csv,.json">
+<h2>Questions in selected course</h2><div id="list"></div></main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script><script src="config.js"></script>
+<script>
+const $=id=>document.getElementById(id),say=t=>$("msg").textContent=t;
+if(!SUPABASE_URL)say("Add your project URL and key to config.js first.");
+const db=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);let editing=null;
+async function start(){const {data}=await db.auth.getSession();if(!data.session)return;
+ const a=await db.rpc("is_admin");if(!a.data){say("This account is not an administrator.");await db.auth.signOut();return}
+ $("login").hidden=true;$("app").hidden=false;say("");await loadCourses()}
+async function loadCourses(){const old=$("code").value,{data,error}=await db.from("courses").select("*").order("code");if(error)return say(error.message);
+ $("code").replaceChildren(...data.map(c=>new Option(c.code+" · "+c.title,c.code)));if(old)$("code").value=old;await list()}
+async function list(){const {data,error}=await db.from("questions").select("*,question_answers(*)").eq("code",$("code").value).order("created_at",{ascending:false});if(error)return say(error.message);
+ $("list").replaceChildren(...data.map(q=>{const el=document.createElement("article"),p=document.createElement("p");p.textContent=(q.published?"Published: ":"Draft: ")+q.body;el.append(p);
+ const btn=(t,f)=>{const b=document.createElement("button");b.textContent=t;b.onclick=f;el.append(b)};
+ btn("Edit",()=>{const k=[].concat(q.question_answers)[0]||{};editing=q.id;$("body").value=q.body;q.options.forEach((o,i)=>$("o"+i).value=o);$("ans").value=k.answer??0;$("expl").value=k.explanation||"";$("source").value=q.source;$("pub").checked=q.published;$("qf").scrollIntoView()});
+ btn(q.published?"Unpublish":"Publish",async()=>{const r=await db.from("questions").update({published:!q.published}).eq("id",q.id);r.error?say(r.error.message):list()});
+ btn("Delete",async()=>{if(!confirm("Delete this question?"))return;const r=await db.from("questions").delete().eq("id",q.id);r.error?say(r.error.message):list()});return el}))}
+const save=(id,code,body,options,answer,expl,source,pub)=>db.rpc("save_question",{p_id:id,p_code:code,p_body:body,p_options:options,p_answer:answer,p_expl:expl,p_source:source,p_published:pub});
+$("login").onsubmit=async e=>{e.preventDefault();const r=await db.auth.signInWithPassword({email:$("email").value,password:$("pass").value});r.error?say(r.error.message):start()};
+$("out").onclick=async()=>{await db.auth.signOut();location.reload()};
+$("code").onchange=()=>{editing=null;list()};
+$("qf").onreset=()=>editing=null;
+$("qf").onsubmit=async e=>{e.preventDefault();const r=await save(editing,$("code").value,$("body").value.trim(),[0,1,2,3].map(i=>$("o"+i).value.trim()),+$("ans").value,$("expl").value.trim(),$("source").value,$("pub").checked);
+ if(r.error)return say(r.error.message);const c=$("code").value;$("qf").reset();$("code").value=c;say("Saved.");alert("Question saved.");list()};
+$("cf").onsubmit=async e=>{e.preventDefault();const r=await db.from("courses").upsert({code:$("ccode").value.trim().toUpperCase(),title:$("ctitle").value.trim(),level:+$("clevel").value,semester:$("csem").value,depts:$("cdepts").value.split(",").map(s=>s.trim()).filter(Boolean)});
+ if(r.error)return say(r.error.message);say("Course saved.");loadCourses()};
+$("file").onchange=async e=>{const f=e.target.files[0];if(!f)return;let rows;try{const t=await f.text();rows=f.name.toLowerCase().endsWith(".json")?JSON.parse(t):Papa.parse(t,{header:true,skipEmptyLines:true}).data}catch{return say("Could not read that file.")}
+ let ok=0,bad=[];for(const [n,x] of rows.entries()){const o=x.o||[x.a,x.b,x.c,x.d],ans=x.o?x.a:"ABCD".indexOf(String(x.answer||"").trim().toUpperCase()||"?"),body=x.q||x.question;
+  if(!x.code||!body||o.some(v=>!v)||!(ans>=0&&ans<4)){bad.push(n+1);continue}
+  const r=await save(null,x.code.trim().toUpperCase(),body,o,ans,x.e||x.explanation||"","original",false);r.error?bad.push(n+1):ok++;say("Uploading… "+ok)}
+ say(`Uploaded ${ok}.`+(bad.length?` Failed rows: ${bad.join(", ")}`:""));e.target.value="";list()};
+start();
+</script></body></html>

@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101a35">
+<title>JHUST CBT | FUTMINNA Practice</title>
+<style>
+:root{--bg:#0b1224;--panel:#121e38;--panel2:#182747;--line:#293958;--text:#f4f7ff;--muted:#a8b5ce;--blue:#6da8ff;--cyan:#5de0d0;--green:#78d6a2;--yellow:#ffd477;--red:#ff8791}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#1a2e55 0,transparent 42%),var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:12px;padding:11px 15px;font-weight:700;background:var(--blue);color:#071329}button.secondary{background:#243656;color:var(--text);border:1px solid var(--line)}button.ghost{background:transparent;color:var(--muted);border:1px solid var(--line)}button:disabled{opacity:.45;cursor:not-allowed}
+.wrap{max-width:1120px;margin:auto;padding:22px 16px 60px}.top{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:26px}.brand{display:flex;align-items:center;gap:11px}.logo{width:43px;height:43px;border-radius:13px;background:linear-gradient(135deg,#6da8ff,#5de0d0);display:grid;place-items:center;color:#081329;font-weight:1000;font-size:20px}.brand strong{display:block;font-size:19px;letter-spacing:.5px}.brand small{color:var(--muted);font-size:11px;letter-spacing:1.4px}.pill{border:1px solid #31547d;color:#b8d7ff;background:#142847;border-radius:99px;padding:6px 10px;font-size:12px}
+.hero{padding:28px;border:1px solid var(--line);border-radius:24px;background:linear-gradient(120deg,rgba(31,57,98,.92),rgba(18,30,56,.92));margin-bottom:20px}.hero h1{font-size:clamp(27px,5vw,42px);line-height:1.08;margin:10px 0}.hero p{color:var(--muted);max-width:650px;margin:8px 0 0}.eyebrow{font-size:11px;letter-spacing:1.6px;color:var(--cyan);font-weight:800}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.card{background:rgba(18,30,56,.96);border:1px solid var(--line);border-radius:18px;padding:18px;min-width:0}.card h2,.card h3{margin:0 0 12px}.card p{color:var(--muted);margin:6px 0 0}.field{display:flex;flex-direction:column;gap:6px;margin:12px 0}.field label{font-size:13px;color:#c8d5eb;font-weight:700}.field input,.field select,.field textarea{width:100%;padding:12px 13px;border-radius:11px;border:1px solid var(--line);background:#0d1830;color:var(--text);outline:none}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--blue)}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.levels{display:grid;grid-template-columns:1fr 1fr;gap:10px}.level{background:#0d1830;border:1px solid var(--line);color:var(--text);padding:16px;text-align:left;border-radius:14px}.level.active{border-color:var(--cyan);background:#15334a}.level b{display:block;font-size:20px}.level small{color:var(--muted)}
+.results{display:flex;flex-direction:column;gap:8px;max-height:330px;overflow:auto;margin-top:10px}.course{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px;border:1px solid var(--line);border-radius:12px;background:#0d1830}.course b{display:block}.course small{color:var(--muted)}.status{font-size:11px;border-radius:99px;padding:4px 8px;background:#243656;color:#c5d6f0;white-space:nowrap}.status.ready{background:#123a32;color:#8ce4b9}.status.empty{background:#3a2c18;color:#ffdc91}
+.hidden{display:none!important}.muted{color:var(--muted)}.notice{border-left:3px solid var(--yellow);padding:10px 12px;background:#2a251a;color:#f5dfad;border-radius:8px;font-size:13px;margin:12px 0}.success{border-left-color:var(--green);background:#142c2a;color:#b5f0d2}
+.qtop{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.timer{font-variant-numeric:tabular-nums;font-weight:900;color:var(--yellow);font-size:20px}.qtext{font-size:18px;font-weight:700;margin:20px 0}.option{display:flex;gap:10px;align-items:flex-start;padding:13px;border:1px solid var(--line);border-radius:12px;margin:9px 0;background:#0d1830;cursor:pointer}.option input{margin-top:4px;accent-color:var(--blue)}.option.chosen{border-color:var(--blue);background:#142847}.progress{height:7px;background:#263653;border-radius:99px;overflow:hidden;margin:12px 0}.progress span{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--cyan));width:0}
+.statgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.stat{background:#0d1830;border:1px solid var(--line);border-radius:13px;padding:14px}.stat strong{font-size:24px;display:block}.stat small{color:var(--muted)}
+footer{text-align:center;color:#8090ad;font-size:12px;margin-top:28px}.adminbox{margin-top:16px}.adminbox summary{cursor:pointer;color:#b8d7ff;font-weight:700}.small{font-size:12px}.question-list{display:grid;gap:8px}.question-item{padding:10px;border:1px solid var(--line);border-radius:10px;background:#0d1830}
+@media(max-width:700px){.grid{grid-template-columns:1fr}.hero{padding:21px}.top{align-items:flex-start}.top .pill{max-width:125px;text-align:center}.statgrid{grid-template-columns:1fr 1fr}.stat:last-child{grid-column:span 2}.course{align-items:flex-start}.course button{padding:9px;font-size:12px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+ <div class="brand"><div class="logo">J</div><div><strong>JHUST CBT</strong><small>FUTMINNA EXAM PRACTICE</small></div></div>
+ <span class="pill">Free student practice</span>
+</header>
+
+<section class="hero">
+ <div class="eyebrow">PRACTISE WITH PURPOSE</div>
+ <h1>Your courses.<br>Better preparation.</h1>
+ <p>Find your department and courses, practise objective questions, take timed tests and learn from explanations. Built for FUTMINNA students.</p>
+</section>
+
+<main id="home" class="grid">
+ <section class="card">
+  <h2>Find your courses</h2>
+  <p>Start by choosing your current level.</p>
+  <div class="levels" style="margin-top:14px">
+   <button class="level active" data-level="100" onclick="setLevel(100,this)"><b>100L</b><small>First year</small></button>
+   <button class="level" data-level="200" onclick="setLevel(200,this)"><b>200L</b><small>Second year</small></button>
+  </div>
+  <div class="field"><label for="schoolSearch">Search school / faculty</label><input id="schoolSearch" placeholder="e.g. School of Physical Sciences" oninput="renderDepartments()"></div>
+  <div class="field"><label for="dept">Department</label><select id="dept" onchange="renderCourses()"><option value="">Choose your department</option></select></div>
+  <div class="field"><label for="courseSearch">Search course code or title</label><input id="courseSearch" placeholder="e.g. MTH 207 or Real Analysis" oninput="renderCourses()"></div>
+  <div id="courseResults" class="results"><p class="muted small">Choose your department to see its course catalogue.</p></div>
+  <div class="notice">Course lists are an initial catalogue, not a substitute for your department's current registration form. Some courses still need verification.</div>
+ </section>
+
+ <section class="card">
+  <h2>How JHUST CBT works</h2>
+  <div class="question-list">
+   <div class="question-item"><b>1. Choose your level</b><div class="muted small">Select 100L or 200L.</div></div>
+   <div class="question-item"><b>2. Find your department</b><div class="muted small">Search the department directory.</div></div>
+   <div class="question-item"><b>3. Select a course</b><div class="muted small">Only courses with questions can start a test.</div></div>
+   <div class="question-item"><b>4. Practise and review</b><div class="muted small">Get your score and read explanations.</div></div>
+  </div>
+  <div class="notice success" style="margin-top:16px">No account required for this first version. Your practice is available immediately.</div>
+  <p class="small">Question labels: <b>Original practice</b> means created for revision. <b>Verified past question</b> will only be used when its source has been checked.</p>
+ </section>
+</main>
+
+<section id="exam" class="card hidden">
+ <div class="qtop"><div><div class="eyebrow" id="examMeta">PRACTICE</div><h2 id="examTitle">Course practice</h2></div><div class="timer" id="timer">00:00</div></div>
+ <div class="progress"><span id="progressBar"></span></div>
+ <div class="row"><span class="muted small" id="qCounter">Question 1 of 1</span><span class="muted small" id="answeredCount">0 answered</span></div>
+ <div id="questionArea"></div>
+ <div class="row" style="margin-top:18px"><button class="secondary" id="prevBtn" onclick="moveQuestion(-1)">Previous</button><button id="nextBtn" onclick="moveQuestion(1)">Next</button></div>
+ <div class="row" style="margin-top:12px"><button class="ghost" onclick="backHome()">Exit practice</button><button id="submitBtn" onclick="submitExam()">Submit answers</button></div>
+</section>
+
+<section id="result" class="card hidden">
+ <div class="eyebrow">PRACTICE COMPLETE</div><h2>Your result</h2>
+ <div class="statgrid" style="margin:16px 0">
+  <div class="stat"><strong id="scoreStat">0%</strong><small>Score</small></div>
+  <div class="stat"><strong id="correctStat">0/0</strong><small>Correct</small></div>
+  <div class="stat"><strong id="timeStat">0:00</strong><small>Time used</small></div>
+ </div>
+ <div id="reviewArea" class="question-list"></div>
+ <div class="row" style="margin-top:18px"><button onclick="backHome()">Back to courses</button><button class="secondary" onclick="retryExam()">Try again</button></div>
+</section>
+
+<details class="card adminbox">
+ <summary>Question manager (local demo)</summary>
+ <p class="small muted">Add original practice questions for this browser, or export/import a question bank. This is not a secure online admin system yet; changes are stored only in this browser until exported.</p>
+ <div class="field"><label>Course code</label><input id="adminCode" placeholder="e.g. MTH 207"></div>
+ <div class="field"><label>Question</label><textarea id="adminQuestion" rows="3" placeholder="Type your question"></textarea></div>
+ <div class="grid">
+  <div class="field"><label>Option A</label><input id="optA"></div><div class="field"><label>Option B</label><input id="optB"></div>
+  <div class="field"><label>Option C</label><input id="optC"></div><div class="field"><label>Option D</label><input id="optD"></div>
+ </div>
+ <div class="row">
+  <div class="field"><label>Correct option</label><select id="adminAnswer"><option value="0">A</option><option value="1">B</option><option value="2">C</option><option value="3">D</option></select></div>
+  <div class="field"><label>Level</label><select id="adminLevel"><option value="100">100L</option><option value="200">200L</option></select></div>
+ </div>
+ <div class="field"><label>Explanation</label><textarea id="adminExplanation" rows="2" placeholder="Explain why the answer is correct"></textarea></div>
+ <button onclick="addQuestion()">Save question on this device</button>
+ <div class="row" style="margin-top:12px"><button class="secondary" onclick="exportBank()">Export question bank</button><label class="secondary" style="padding:11px 14px;border-radius:12px;text-align:center;cursor:pointer">Import question bank<input type="file" accept=".json,application/json" style="display:none" onchange="importBank(event)"></label></div>
+ <p id="adminMessage" class="small muted"></p>
+</details>
+<footer>JHUST CBT · Independent student revision project · Not an official FUTMINNA examination portal.</footer>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script>
+const departments = [
+["School of Agricultural Management and Extension Technology","Agricultural Economics","Agricultural Extension","Agribusiness"],
+["School of Agronomy and Forestry Technology","Crop Production","Horticulture and Landscape Management","Soil Science and Land Management","Forestry and Wildlife Conservation"],
+["School of Food Science and Agricultural Technology","Animal Production","Fisheries and Aquaculture","Food Science and Technology","Human Nutrition and Dietetics"],
+["School of Electrical Engineering and Technology","Computer Engineering","Electrical/Electronic Engineering","Telecommunication Engineering","Mechatronics Engineering"],
+["School of Infrastructure, Process Engineering and Technology","Agricultural and Bioresources Engineering","Chemical Engineering","Civil Engineering","Materials and Metallurgical Engineering","Mechanical Engineering","Food Engineering","Petroleum and Gas Engineering"],
+["School of Architectural Technology","Architecture","Interior Design Architecture","Landscape Architecture","Furniture Design"],
+["School of Environmental Technology","Building Technology","Estate Management and Valuation","Quantity Surveying","Surveying and Geoinformatics","Urban and Regional Planning"],
+["School of Innovative Technology","Entrepreneurship","Logistics and Transport Technology","Logistics and Supply Chain Management","Procurement Management Technology","Project Management Technology"],
+["School of Information and Communication Technology","Computer Science","Cyber Security Science","Data Science","Information Technology","Information Science and Media Studies","Software Engineering"],
+["School of Life Sciences","Animal Biology","Biochemistry","Biotechnology","Forensic Science","Microbiology","Plant Biology","Public Health"],
+["School of Physical Sciences","Chemistry","Geography","Geology","Geophysics","Industrial Mathematics","Mathematics","Meteorology","Physics","Statistics"],
+["School of Science and Technology Education","Educational Technology","Industrial and Technology Education","Library and Information Science","Science Education"],
+["School of Pharmaceutical Sciences","Doctor of Pharmacy"],
+["School of Basic Medical Sciences","Medicine and Surgery","Human Anatomy","Human Physiology"],
+["School of Allied Health Sciences","Nursing Science","Medical Laboratory Science"]
+];
+
+// Only a small set of seed courses is included initially. Expand from verified departmental curriculum documents.
+const courses = [
+{code:"MAT 111",title:"Elementary Mathematics I (Algebra and Trigonometry)",level:100,dept:["Mathematics","Industrial Mathematics","Computer Science","Statistics"],semester:"First",questions:[]},
+{code:"MAT 112",title:"Elementary Mathematics III (Vectors, Geometry and Dynamics)",level:100,dept:["Mathematics","Industrial Mathematics","Computer Science","Statistics"],semester:"First",questions:[]},
+{code:"CHM 111",title:"General Chemistry I",level:100,dept:["Chemistry","Industrial Mathematics","Computer Science","Statistics"],semester:"First",questions:[]},
+{code:"GST 110",title:"Use of English I and Library",level:100,dept:["All departments"],semester:"First",questions:[]},
+{code:"PHY 113",title:"General Physics I",level:100,dept:["Physics","Industrial Mathematics","Computer Science","Statistics"],semester:"First",questions:[]},
+{code:"CPT 111",title:"Introduction to Computer Science",level:100,dept:["Computer Science","Cyber Security Science","Information Technology","Software Engineering"],semester:"First",questions:[]},
+{code:"MTH 201",title:"Mathematical Methods I",level:200,dept:["Industrial Mathematics","Mathematics"],semester:"First",questions:[]},
+{code:"MTH 204",title:"Linear Algebra",level:200,dept:["Industrial Mathematics","Mathematics"],semester:"First",questions:[
+{q:"Which of the following is the identity matrix of order 2?",o:["[0 0; 0 0]","[1 0; 0 1]","[1 1; 0 1]","[0 1; 1 0]"],a:1,e:"The identity matrix has ones on its main diagonal and zeros elsewhere."},
+{q:"If A is a 2 × 2 matrix, what does det(A) represent?",o:["The trace of A","The determinant, a scalar value","The inverse matrix","The number of rows"],a:1,e:"The determinant is a scalar associated with a square matrix. It helps determine whether the matrix is invertible."},
+{q:"A square matrix is singular if its determinant is:",o:["1","-1","0","Greater than 1"],a:2,e:"A square matrix is singular exactly when its determinant is zero; it then has no inverse."}
+]},
+{code:"MTH 207",title:"Real Analysis",level:200,dept:["Industrial Mathematics","Mathematics"],semester:"First",questions:[
+{q:"A sequence (aₙ) converges to L if:",o:["Every term equals L","For every ε > 0, terms eventually lie within ε of L","The terms are all positive","The sequence is finite"],a:1,e:"The epsilon definition says that for every positive ε, there is an index N such that n ≥ N implies |aₙ − L| < ε."},
+{q:"Which property is required for a convergent sequence of real numbers?",o:["It must be unbounded","It must be bounded","It must alternate signs","It must contain zero"],a:1,e:"Every convergent real sequence is bounded. The converse is not always true."},
+{q:"The supremum of a set is its:",o:["Smallest element","Greatest lower bound","Least upper bound","Largest member, necessarily"],a:2,e:"The supremum is the least of all upper bounds; it need not belong to the set."}
+]},
+{code:"STA 213",title:"Basic Design of Experiments",level:200,dept:["Statistics","Industrial Mathematics"],semester:"First",questions:[
+{q:"In a Completely Randomized Design, treatments are assigned to experimental units:",o:["By fixed order","Completely at random","Only by location","By alphabetical order"],a:1,e:"A Completely Randomized Design assigns treatments randomly to experimental units."},
+{q:"The main purpose of randomization is to:",o:["Guarantee identical results","Reduce bias and support valid statistical inference","Increase the number of treatments","Remove the need for replication"],a:1,e:"Randomization helps protect against systematic bias and supports probability-based inference."}
+]},
+{code:"COS 202",title:"Computer Programming II",level:200,dept:["Computer Science","Cyber Security Science","Information Technology","Software Engineering"],semester:"Second",questions:[]},
+{code:"MAT 222",title:"Linear Algebra II",level:200,dept:["Mathematics","Industrial Mathematics"],semester:"Second",questions:[]},
+{code:"MAT 225",title:"Introduction to Numerical Analysis",level:200,dept:["Mathematics","Industrial Mathematics"],semester:"Second",questions:[]}
+];
+let currentLevel=100,currentCourse=null,currentQuestions=[],answers={},qIndex=0,startAt=0,remaining=0,timerId=null,lastResult=null;
+let customQuestions=JSON.parse(localStorage.getItem("jhust_custom_questions")||"[]");
+function setLevel(level,el){currentLevel=level;document.querySelectorAll(".level").forEach(x=>x.classList.toggle("active",Number(x.dataset.level)===level));renderDepartments();renderCourses()}
+function renderDepartments(){
+ const search=(document.getElementById("schoolSearch").value||"").toLowerCase(), sel=document.getElementById("dept"), old=sel.value;
+ sel.innerHTML='<option value="">Choose your department</option>';
+ departments.forEach(([school,...names])=>{const matches=names.filter(n=>(n+" "+school).toLowerCase().includes(search));if(matches.length){const group=document.createElement("optgroup");group.label=school;matches.forEach(n=>{const o=document.createElement("option");o.value=n;o.textContent=n;group.appendChild(o)});sel.appendChild(group)}});
+ if(old && [...sel.options].some(o=>o.value===old))sel.value=old;
+}
+function allQuestions(code){return [...(courses.find(c=>c.code===code)?.questions||[]),...customQuestions.filter(q=>q.code.toUpperCase()===code.toUpperCase()).map(q=>({q:q.q,o:q.o,a:q.a,e:q.e}))]}
+function renderCourses(){
+ const dept=document.getElementById("dept").value, term=(document.getElementById("courseSearch").value||"").toLowerCase(), box=document.getElementById("courseResults");
+ if(!dept){box.innerHTML='<p class="muted small">Choose your department to see matching courses.</p>';return}
+ let list=courses.filter(c=>c.level===currentLevel&&(c.dept.includes(dept)||c.dept.includes("All departments"))&&(`${c.code} ${c.title}`).toLowerCase().includes(term));
+ // Add locally created course codes even when not seeded in the catalogue.
+ customQuestions.filter(q=>q.level===currentLevel).forEach(q=>{if(!courses.some(c=>c.code.toUpperCase()===q.code.toUpperCase())&&!list.some(c=>c.code.toUpperCase()===q.code.toUpperCase())&&(`${q.code} ${q.title||""}`).toLowerCase().includes(term))list.push({code:q.code,title:q.title||"Student-added practice questions",level:q.level,dept:[dept],questions:[]})});
+ if(!list.length){box.innerHTML='<p class="muted small">No matching course is listed yet. Check your course registration form or ask an administrator to add it.</p>';return}
+ box.innerHTML=list.map(c=>{const n=allQuestions(c.code).length;return `<div class="course"><div><b>${escapeHtml(c.code)} · ${escapeHtml(c.title)}</b><small>${c.semester||"Semester to verify"} semester · ${n} practice question${n===1?"":"s"}</small></div><div style="text-align:right"><span class="status ${n?"ready":"empty"}">${n?"Practice ready":"Questions coming"}</span><div style="margin-top:7px"><button ${n?"":"disabled"} onclick="startCourse('${escapeAttr(c.code)}')">${n?"Practise":"Unavailable"}</button></div></div></div>`}).join("");
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function escapeAttr(s){return String(s).replace(/[^A-Za-z0-9 _-]/g,"")}
+function startCourse(code){
+ currentCourse=courses.find(c=>c.code===code)||{code,title:code};currentQuestions=allQuestions(code).map(x=>({...x}));if(!currentQuestions.length)return;
+ currentQuestions.sort(()=>Math.random()-.5);answers={};qIndex=0;startAt=Date.now();remaining=currentQuestions.length*60;
+ document.getElementById("home").classList.add("hidden");document.getElementById("result").classList.add("hidden");document.getElementById("exam").classList.remove("hidden");
+ document.getElementById("examTitle").textContent=currentCourse.code+" · "+(currentCourse.title||"Practice");document.getElementById("examMeta").textContent=currentLevel+" LEVEL · PRACTICE MODE";renderQuestion();updateTimer();clearInterval(timerId);timerId=setInterval(updateTimer,1000);
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+function renderQuestion(){
+ const q=currentQuestions[qIndex];document.getElementById("qCounter").textContent=`Question ${qIndex+1} of ${currentQuestions.length}`;document.getElementById("answeredCount").textContent=Object.keys(answers).length+" answered";document.getElementById("progressBar").style.width=((qIndex+1)/currentQuestions.length*100)+"%";
+ document.getElementById("questionArea").innerHTML=`${q.s==="verified_past"?'<p class="eyebrow">VERIFIED PAST QUESTION</p>':""}<div class="qtext">${escapeHtml(q.q)}</div>`+q.o.map((o,i)=>`<label class="option ${answers[qIndex]===i?"chosen":""}"><input type="radio" name="answer" ${answers[qIndex]===i?"checked":""} onchange="chooseAnswer(${i})"><span><b>${"ABCD"[i]}.</b> ${escapeHtml(o)}</span></label>`).join("");
+ document.getElementById("prevBtn").disabled=qIndex===0;document.getElementById("nextBtn").textContent=qIndex===currentQuestions.length-1?"Review answers":"Next";
+}
+function chooseAnswer(i){answers[qIndex]=i;renderQuestion()}
+function moveQuestion(d){if(d===1&&qIndex===currentQuestions.length-1){document.getElementById("answeredCount").textContent=Object.keys(answers).length+" answered · Review before submitting";return}qIndex=Math.max(0,Math.min(currentQuestions.length-1,qIndex+d));renderQuestion()}
+function updateTimer(){remaining=Math.max(0,currentQuestions.length*60-Math.floor((Date.now()-startAt)/1000));document.getElementById("timer").textContent=String(Math.floor(remaining/60)).padStart(2,"0")+":"+String(remaining%60).padStart(2,"0");if(remaining===0){clearInterval(timerId);submitExam()}}
+function showResult(){
+ clearInterval(timerId);let correct=0;currentQuestions.forEach((q,i)=>{if(answers[i]===q.a)correct++});const pct=Math.round(correct/currentQuestions.length*100);lastResult={correct,total:currentQuestions.length,pct,seconds:Math.floor((Date.now()-startAt)/1000)};
+ document.getElementById("exam").classList.add("hidden");document.getElementById("result").classList.remove("hidden");document.getElementById("scoreStat").textContent=pct+"%";document.getElementById("correctStat").textContent=correct+"/"+currentQuestions.length;document.getElementById("timeStat").textContent=Math.floor(lastResult.seconds/60)+":"+String(lastResult.seconds%60).padStart(2,"0");
+ document.getElementById("reviewArea").innerHTML=currentQuestions.map((q,i)=>`<div class="question-item"><b>${i+1}. ${escapeHtml(q.q)}</b><p class="small" style="color:${answers[i]===q.a?"var(--green)":"var(--red)"}">${answers[i]===q.a?"Correct":"Incorrect or unanswered"} · Correct answer: ${"ABCD"[q.a]}. ${escapeHtml(q.o[q.a])}</p><p class="small muted">${escapeHtml(q.e||"No explanation has been added yet.")}</p></div>`).join("");window.scrollTo({top:0,behavior:"smooth"});
+}
+function retryExam(){if(currentCourse)startCourse(currentCourse.code)}
+function backHome(){clearInterval(timerId);document.getElementById("exam").classList.add("hidden");document.getElementById("result").classList.add("hidden");document.getElementById("home").classList.remove("hidden");renderCourses();window.scrollTo({top:0,behavior:"smooth"})}
+const db=SUPABASE_URL&&window.supabase?supabase.createClient(SUPABASE_URL,SUPABASE_KEY):null;
+let grading=false;
+async function submitExam(){
+ if(grading)return;
+ if(db){grading=true;clearInterval(timerId);const set=currentQuestions;
+  const {data,error}=await db.rpc("grade",{ids:set.map(q=>q.id)});grading=false;
+  if(set!==currentQuestions||document.getElementById("exam").classList.contains("hidden"))return;
+  if(error){alert("Could not mark your test. Check your connection and press Submit again.");return}
+  set.forEach(q=>{const k=data.find(x=>x.question_id===q.id);q.a=k?.answer;q.e=k?.explanation})}
+ showResult();
+}
+async function loadBank(){
+ const box=document.getElementById("courseResults");box.textContent="Loading courses…";
+ const c=await db.from("courses").select("*").order("code");let rows=[],error=c.error;
+ for(let from=0;!error;from+=1000){const r=await db.from("questions").select("id,code,body,options,source").eq("published",true).order("id").range(from,from+999);error=r.error;if(error)break;rows.push(...r.data);if(r.data.length<1000)break}
+ if(error){box.textContent="Could not load questions. Check your connection and refresh.";return}
+ customQuestions=[];
+ courses.splice(0,courses.length,...c.data.map(k=>({...k,dept:k.depts,questions:rows.filter(q=>q.code===k.code).map(q=>({id:q.id,q:q.body,o:q.options,s:q.source}))})));
+ renderCourses();
+}
+renderDepartments();if(db)loadBank();else renderCourses();
+</script>
+</body>
+</html>
