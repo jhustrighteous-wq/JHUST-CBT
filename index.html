@@ -117,7 +117,13 @@ const courses = [
 {code:"MAT 225",title:"Introduction to Numerical Analysis",level:200,dept:["Mathematics","Industrial Mathematics"],semester:"Second",questions:[]}
 ];
 let currentLevel=100,currentCourse=null,currentQuestions=[],answers={},qIndex=0,startAt=0,remaining=0,timerId=null,lastResult=null;
-let customQuestions=JSON.parse(localStorage.getItem("jhust_custom_questions")||"[]");
+let customQuestions=[];
+try {
+ const savedQuestions=JSON.parse(localStorage.getItem("jhust_custom_questions")||"[]");
+ customQuestions=Array.isArray(savedQuestions)?savedQuestions:[];
+} catch (err) {
+ console.warn("Saved practice questions could not be read; starting with an empty local question list.",err);
+}
 function setLevel(level,el){currentLevel=level;document.querySelectorAll(".level").forEach(x=>x.classList.toggle("active",Number(x.dataset.level)===level));renderDepartments();renderCourses()}
 function renderDepartments(){
  const search=(document.getElementById("schoolSearch").value||"").toLowerCase(), sel=document.getElementById("dept"), old=sel.value;
@@ -147,10 +153,10 @@ function startCourse(code){
 function renderQuestion(){
  const q=currentQuestions[qIndex];document.getElementById("qCounter").textContent=`Question ${qIndex+1} of ${currentQuestions.length}`;document.getElementById("answeredCount").textContent=Object.keys(answers).length+" answered";document.getElementById("progressBar").style.width=((qIndex+1)/currentQuestions.length*100)+"%";
  document.getElementById("questionArea").innerHTML=`${q.s==="verified_past"?'<p class="eyebrow">VERIFIED PAST QUESTION</p>':""}<div class="qtext">${escapeHtml(q.q)}</div>`+q.o.map((o,i)=>`<label class="option ${answers[qIndex]===i?"chosen":""}"><input type="radio" name="answer" ${answers[qIndex]===i?"checked":""} onchange="chooseAnswer(${i})"><span><b>${"ABCD"[i]}.</b> ${escapeHtml(o)}</span></label>`).join("");
- document.getElementById("prevBtn").disabled=qIndex===0;document.getElementById("nextBtn").textContent=qIndex===currentQuestions.length-1?"Review answers":"Next";
+ document.getElementById("prevBtn").disabled=qIndex===0;document.getElementById("nextBtn").textContent=qIndex===currentQuestions.length-1?"Go to submit":"Next";
 }
 function chooseAnswer(i){answers[qIndex]=i;renderQuestion()}
-function moveQuestion(d){if(d===1&&qIndex===currentQuestions.length-1){document.getElementById("answeredCount").textContent=Object.keys(answers).length+" answered · Review before submitting";return}qIndex=Math.max(0,Math.min(currentQuestions.length-1,qIndex+d));renderQuestion()}
+function moveQuestion(d){if(d===1&&qIndex===currentQuestions.length-1){document.getElementById("answeredCount").textContent=Object.keys(answers).length+" answered · Review your answers, then submit";document.getElementById("submitBtn").focus();return}qIndex=Math.max(0,Math.min(currentQuestions.length-1,qIndex+d));renderQuestion()}
 function updateTimer(){remaining=Math.max(0,currentQuestions.length*60-Math.floor((Date.now()-startAt)/1000));document.getElementById("timer").textContent=String(Math.floor(remaining/60)).padStart(2,"0")+":"+String(remaining%60).padStart(2,"0");if(remaining===0){clearInterval(timerId);submitExam()}}
 function showResult(){
  clearInterval(timerId);let correct=0;currentQuestions.forEach((q,i)=>{if(answers[i]===q.a)correct++});const pct=Math.round(correct/currentQuestions.length*100);lastResult={correct,total:currentQuestions.length,pct,seconds:Math.floor((Date.now()-startAt)/1000)};
@@ -159,7 +165,7 @@ function showResult(){
 }
 function retryExam(){if(currentCourse)startCourse(currentCourse.code)}
 function backHome(){clearInterval(timerId);document.getElementById("exam").classList.add("hidden");document.getElementById("result").classList.add("hidden");document.getElementById("home").classList.remove("hidden");renderCourses();window.scrollTo({top:0,behavior:"smooth"})}
-const db=SUPABASE_URL&&window.supabase?supabase.createClient(SUPABASE_URL,SUPABASE_KEY):null;
+const db=typeof SUPABASE_URL!=="undefined"&&typeof SUPABASE_KEY!=="undefined"&&SUPABASE_URL&&SUPABASE_KEY&&window.supabase?window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY):null;
 let grading=false;
 async function submitExam(){
  if(grading)return;
@@ -167,7 +173,7 @@ async function submitExam(){
   const {data,error}=await db.rpc("grade",{ids:set.map(q=>q.id)});grading=false;
   if(set!==currentQuestions||document.getElementById("exam").classList.contains("hidden"))return;
   if(error){alert("Could not mark your test. Check your connection and press Submit again.");return}
-  set.forEach(q=>{const k=data.find(x=>x.question_id===q.id);q.a=k?.answer;q.e=k?.explanation})}
+  if(!Array.isArray(data)){alert("The grading service returned an unexpected response. Please try submitting again.");return}set.forEach(q=>{const k=data.find(x=>x.question_id===q.id);q.a=k?.answer;q.e=k?.explanation})}
  showResult();
 }
 async function loadBank(){
@@ -188,7 +194,7 @@ renderDepartments();if(db)loadBank();else renderCourses();
 <div id="water"></div>
 <script>
 const water=document.getElementById("water"),tick=updateTimer,result0=showResult,home0=backHome;
-updateTimer=function(){water.style.display="block";water.style.height=Math.min(100,(Date.now()-startAt)/(currentQuestions.length*600))+"%";tick()};
+updateTimer=function(){water.style.display="block";water.style.height=Math.min(100,(Date.now()-startAt)/(currentQuestions.length*60))+"%";tick()};
 function drain(){water.style.display="none";water.style.height="0"}
 showResult=function(){drain();result0();shatter()};
 backHome=function(){drain();home0()};
