@@ -81,24 +81,6 @@ footer{text-align:center;color:#8090ad;font-size:12px;margin-top:28px}.adminbox{
  <div class="row" style="margin-top:18px"><button onclick="backHome()">Back to courses</button><button class="secondary" onclick="retryExam()">Try again</button></div>
 </section>
 
-<details class="card adminbox">
- <summary>Question manager (local demo)</summary>
- <p class="small muted">Add original practice questions for this browser, or export/import a question bank. This is not a secure online admin system yet; changes are stored only in this browser until exported.</p>
- <div class="field"><label>Course code</label><input id="adminCode" placeholder="e.g. MTH 207"></div>
- <div class="field"><label>Question</label><textarea id="adminQuestion" rows="3" placeholder="Type your question"></textarea></div>
- <div class="grid">
-  <div class="field"><label>Option A</label><input id="optA"></div><div class="field"><label>Option B</label><input id="optB"></div>
-  <div class="field"><label>Option C</label><input id="optC"></div><div class="field"><label>Option D</label><input id="optD"></div>
- </div>
- <div class="row">
-  <div class="field"><label>Correct option</label><select id="adminAnswer"><option value="0">A</option><option value="1">B</option><option value="2">C</option><option value="3">D</option></select></div>
-  <div class="field"><label>Level</label><select id="adminLevel"><option value="100">100L</option><option value="200">200L</option></select></div>
- </div>
- <div class="field"><label>Explanation</label><textarea id="adminExplanation" rows="2" placeholder="Explain why the answer is correct"></textarea></div>
- <button onclick="addQuestion()">Save question on this device</button>
- <div class="row" style="margin-top:12px"><button class="secondary" onclick="exportBank()">Export question bank</button><label class="secondary" style="padding:11px 14px;border-radius:12px;text-align:center;cursor:pointer">Import question bank<input type="file" accept=".json,application/json" style="display:none" onchange="importBank(event)"></label></div>
- <p id="adminMessage" class="small muted"></p>
-</details>
 <footer>JHUST CBT · Independent student revision project · Not an official FUTMINNA examination portal.</footer>
 </div>
 
