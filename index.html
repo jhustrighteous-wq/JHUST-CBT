@@ -21,6 +21,7 @@ button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;border-
 footer{text-align:center;color:#8090ad;font-size:12px;margin-top:28px}.adminbox{margin-top:16px}.adminbox summary{cursor:pointer;color:#b8d7ff;font-weight:700}.small{font-size:12px}.question-list{display:grid;gap:8px}.question-item{padding:10px;border:1px solid var(--line);border-radius:10px;background:#0d1830}
 @media(max-width:700px){.grid{grid-template-columns:1fr}.hero{padding:21px}.top{align-items:flex-start}.top .pill{max-width:125px;text-align:center}.statgrid{grid-template-columns:1fr 1fr}.stat:last-child{grid-column:span 2}.course{align-items:flex-start}.course button{padding:9px;font-size:12px}}
 </style>
+<style>.wa{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin:16px 0;padding:16px;border-radius:14px;background:linear-gradient(135deg,#075e54,#128c7e);color:#fff;text-align:left}.wa b{display:block;font-size:1.1rem}.wa span{display:block;font-size:.9rem;opacity:.92}.wa a{background:#25d366;color:#052e16;font-weight:800;text-decoration:none;padding:12px 18px;border-radius:999px;animation:wapulse 2s 3}@keyframes wapulse{50%{transform:scale(1.07)}}@media(prefers-reduced-motion:reduce){.wa a{animation:none}}</style>
 </head>
 <body>
 <div class="wrap">
@@ -34,6 +35,7 @@ footer{text-align:center;color:#8090ad;font-size:12px;margin-top:28px}.adminbox{
  <div class="eyebrow">PRACTISE WITH PURPOSE</div>
  <h1>Your courses.<br>Better preparation.</h1>
  <p>Find your department and courses, practise objective questions, take timed tests and learn from explanations. Built for FUTMINNA students.</p>
+<div class="wa"><div><b>Never miss a FUTMINNA update 🔔</b><span>Campus news, school announcements and study tips on our WhatsApp channel.</span></div><a href="https://whatsapp.com/channel/0029VbF0RUULI8YPAzWUG33H" target="_blank" rel="noopener">Follow our channel →</a></div>
 </section>
 
 <main id="home" class="grid">
@@ -80,7 +82,8 @@ footer{text-align:center;color:#8090ad;font-size:12px;margin-top:28px}.adminbox{
   <div class="stat"><strong id="correctStat">0/0</strong><small>Correct</small></div>
   <div class="stat"><strong id="timeStat">0:00</strong><small>Time used</small></div>
  </div>
- <div id="reviewArea" class="question-list"></div>
+ <div class="wa"><div><b>Stay in the know at FUTMINNA 🎓</b><span>Follow JHUST on WhatsApp for FUTMINNA updates, new questions and study tips.</span></div><a href="https://whatsapp.com/channel/0029VbF0RUULI8YPAzWUG33H" target="_blank" rel="noopener">Follow for updates →</a></div>
+<div id="reviewArea" class="question-list"></div>
  <div class="row" style="margin-top:18px"><button onclick="backHome()">Back to courses</button><button class="secondary" onclick="retryExam()">Try again</button></div>
 </section>
 
