@@ -13,7 +13,7 @@ button{background:#6da8ff;color:#071329;font-weight:700;cursor:pointer}article{b
 <label><input type="checkbox" id="pub" style="width:auto"> Published</label><button>Save question</button><button type="reset">Clear</button></form>
 <h2>Add or edit a course</h2><form id="cf"><input id="ccode" placeholder="Code, e.g. MTH 209" required><input id="ctitle" placeholder="Title" required><select id="clevel"><option>100</option><option>200</option></select><select id="csem"><option>First</option><option>Second</option></select><input id="cdepts" placeholder="Departments, comma separated (or All departments)" required><button>Save course</button></form>
 <h2>Bulk upload (CSV or JSON)</h2><p>CSV headings: code,question,a,b,c,d,answer,explanation. Uploads are saved unpublished.</p><input type="file" id="file" accept=".csv,.json">
-<h2>Questions in selected course</h2><div id="list"></div></main>
+<h2>Bulk upload courses (CSV)</h2><p>Headings: code,title,level,semester,departments. Separate departments with ;</p><input type="file" id="cfile" accept=".csv"><h2>Questions in selected course</h2><div id="list"></div></main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script><script src="config.js"></script>
 <script>
 const $=id=>document.getElementById(id),say=t=>$("msg").textContent=t;
@@ -39,10 +39,25 @@ $("qf").onsubmit=async e=>{e.preventDefault();const r=await save(editing,$("code
  if(r.error)return say(r.error.message);const c=$("code").value;$("qf").reset();$("code").value=c;say("Saved.");alert("Question saved.");list()};
 $("cf").onsubmit=async e=>{e.preventDefault();const r=await db.from("courses").upsert({code:$("ccode").value.trim().toUpperCase(),title:$("ctitle").value.trim(),level:+$("clevel").value,semester:$("csem").value,depts:$("cdepts").value.split(",").map(s=>s.trim()).filter(Boolean)});
  if(r.error)return say(r.error.message);say("Course saved.");loadCourses()};
-$("file").onchange=async e=>{const f=e.target.files[0];if(!f)return;let rows;try{const t=await f.text();rows=f.name.toLowerCase().endsWith(".json")?JSON.parse(t):Papa.parse(t,{header:true,skipEmptyLines:true}).data}catch{return say("Could not read that file.")}
+$("file").onchange=async e=>{const f=e.target.files[0];if(!f)return;let rows;try{const t=await f.text();rows=f.name.toLowerCase().endsWith(".json")?JSON.parse(t):Papa.parse(t,{header:true,skipEmptyLines:true,transformHeader:s=>s.trim().toLowerCase()}).data}catch{return say("Could not read that file.")}
  let ok=0,bad=[];for(const [n,x] of rows.entries()){const o=x.o||[x.a,x.b,x.c,x.d],ans=x.o?x.a:"ABCD".indexOf(String(x.answer||"").trim().toUpperCase()||"?"),body=x.q||x.question;
-  if(!x.code||!body||o.some(v=>!v)||!(ans>=0&&ans<4)){bad.push(n+1);continue}
-  const r=await save(null,x.code.trim().toUpperCase(),body,o,ans,x.e||x.explanation||"","original",false);r.error?bad.push(n+1):ok++;say("Uploading… "+ok)}
- say(`Uploaded ${ok}.`+(bad.length?` Failed rows: ${bad.join(", ")}`:""));e.target.value="";list()};
+  if(!x.code||!body||o.some(v=>!v)||!(ans>=0&&ans<4)){bad.push(`Row ${n+2}: missing code, question or option, or answer is not A-D`);continue}
+  const r=await save(null,x.code.trim().toUpperCase(),body,o,ans,x.e||x.explanation||"","original",false);r.error?bad.push(`Row ${n+2}: ${r.error.message}`):ok++;say("Uploading… "+ok)}
+ say(`Uploaded ${ok}.`+(bad.length?` ${bad.length} failed. ${bad.slice(0,3).join(" | ")}`:""));alert($("msg").textContent);e.target.value="";list()};
+$("cfile").onchange=async e=>{const f=e.target.files[0];if(!f)return;
+ const rows=Papa.parse(await f.text(),{header:true,skipEmptyLines:true,transformHeader:s=>s.trim().toLowerCase()}).data;
+ let ok=0,bad=[];for(const [n,x] of rows.entries()){const depts=String(x.departments||"").split(";").map(s=>s.trim()).filter(Boolean),level=parseInt(x.level);
+  if(!x.code||!x.title||![100,200].includes(level)||!depts.length){bad.push(`Row ${n+2}: check code, title, level (100 or 200) and departments`);continue}
+  const r=await db.from("courses").upsert({code:x.code.trim().toUpperCase(),title:x.title.trim(),level,semester:(x.semester||"First").trim(),depts});r.error?bad.push(`Row ${n+2}: ${r.error.message}`):ok++}
+ say(`Saved ${ok} courses. ${bad.slice(0,3).join(" | ")}`);alert($("msg").textContent);e.target.value="";loadCourses()};
 start();
-</script></body></html>
+</script><style>html[data-theme=light]{color-scheme:light}html[data-theme=light] body{background:#f4f7fc;color:#111c33}html[data-theme=light] input,html[data-theme=light] select,html[data-theme=light] textarea{background:#fff;border-color:#cfd9ea}html[data-theme=light] article{border-color:#cfd9ea}html[data-theme=light] button{background:#1d63d8;color:#fff}#theme{position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));width:auto;z-index:70;box-shadow:0 3px 12px #0005}</style>
+<button id="theme" type="button"></button>
+<script>
+(()=>{const root=document.documentElement,b=document.getElementById("theme");
+const set=t=>{root.dataset.theme=t;b.textContent=t==="light"?"🌙 Dark":"☀️ Light"};
+let saved;try{saved=localStorage.getItem("jhust_theme")}catch{}
+set(saved||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));
+b.onclick=()=>{const t=root.dataset.theme==="light"?"dark":"light";set(t);try{localStorage.setItem("jhust_theme",t)}catch{}}})();
+</script>
+</body></html>
